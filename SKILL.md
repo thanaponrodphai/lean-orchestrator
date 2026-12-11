@@ -1,0 +1,71 @@
+---
+name: lean-orchestrator
+description: Token-lean way to run long, multi-step project work - the main session stays a thin supervisor, cheaper subagents do whole chunks, a fresh agent reviews, state lives in a file not in the chat. Use when the user says "continue", "next round", "ทำต่อ", "ทำต่อตามคิว", asks to cut token use, or hands over a queue of features to work through on their own.
+---
+
+# Lean orchestrator
+
+Long work in one chat gets expensive: the main context is resent on every reply and only grows. Keep the main session thin and let short-lived agents do the heavy reading and writing.
+
+## Roles
+
+| Who | Model | Does | Never |
+|---|---|---|---|
+| **Head** (this session) | strongest (Opus) | picks the next chunk, writes briefs, reads short reports, checks risky code itself, closes and merges, updates the state file | reads big files or old code itself; edits files a worker is working on |
+| **Worker** | mid (Sonnet) | one whole chunk end to end: docs, tests, code, checks, screenshots, commits on its branch | merges, pushes, switches branch |
+| **Reviewer** | fresh agent, Sonnet; Opus when the chunk deletes or changes real data, or is realtime/security | read-only review of the chunk's diff, findings ranked with how each was confirmed | edits anything |
+| **Fixer** | fresh Sonnet | fixes the review findings, a failing test first for each | touches git |
+| **Chores** | Haiku | find files, summarise old code into a checklist, tidy lists | decisions |
+
+## State lives in files, not in the chat
+
+- A **state file** in the repo (e.g. `ROUNDS.md`, or whatever the project uses): queue, status per chunk, things the owner must check by hand at the end. Update it at every merge.
+- The project's rules file (`AGENTS.md` / `CLAUDE.md`) points to it, so any new session can pick up from it.
+- Every 2-3 chunks, or when the context is large: tell the user to `/clear` and say "continue". Nothing is lost - it is all in git and the state file.
+
+## The development loop (default)
+
+Every chunk goes round the AI-native SDLC loop. Use the project's own sequence if its rules file defines one; otherwise this is the default, one commit per step:
+
+1. **Intent** - the problem, the outcome, and a checklist of what exists today (when rewriting, list every feature of the old version so nothing is dropped silently)
+2. **Spec** - requirements, acceptance criteria, and a "differs from before" table: every change from the old behaviour with its reason
+3. **Plan** - files that change, order of work, risks and how each is guarded, proof (which tests show it works), an approval line quoting the owner's actual words and date; later sections "differs from plan" and "not done / not tested", filled in honestly
+4. **Code + test** - tests first, **run and seen failing**, then code until green
+5. **Review** - a fresh read-only agent; fixes go back through step 4
+6. **Deploy** - the real build and the project's closing checks, then merge (pushing or a real deploy only when the owner says so)
+7. **Maintain -> new intent** - leftovers, bugs and ideas go to the backlog/state file and become the next chunk's intent
+
+Inside step 4, trust the checks in this order (inverted trust pyramid) and fix a mistake at the highest layer that can catch it:
+
+1. **Architecture** - make the wrong thing impossible to write (types, one module owning a concern)
+2. **Lint / types / unit tests** - one check command, must be green before anyone says "done"
+3. **Verify** - the app running on throwaway data, browser tests, and screenshots actually looked at (layout bugs pass tests)
+4. **Prose rules** - the rules file; add a rule only when 1-3 cannot catch the mistake
+5. **Human review** - the owner, at the end, with a checklist of what only a person can try (real devices, real data, real services)
+
+A new check must be seen failing once before it is trusted. Never claim more than a check proves.
+
+## Loop
+
+1. **Status:** `git status`, current branch, read the state file. Resume a half-done chunk instead of starting a new one.
+2. **Open:** branch for the chunk; mark it in progress in the state file.
+3. **Brief the worker** (background). Keep it short; point to files instead of pasting them:
+   > Project `<path>`. Read `<rules file>`, `<state file>`, `<review rules>` and a finished chunk as the model (`<example>`). You are the worker for `<chunk>` on branch `<branch>` (already checked out).
+   > Goal: `<1-5 lines>`. Not in scope: `<cut>`.
+   > Reference: `<old code / designs>`. Use what exists: `<APIs, shared parts>`.
+   > Steps, one commit each: `<the project's own sequence, or: intent -> spec -> plan (see the development loop)>` -> tests, **run and seen failing** -> code -> `<check command>` -> `<browser/e2e command>` -> look at screenshots (desktop + phone) and fix -> commit. Check current library docs (context7) before using an API you are unsure of.
+   > Never: `<project's forbidden paths and actions>`; push/merge/switch branch.
+   > Report briefly, no code: commits, tests seen red, check results, what the screenshots show, differences from plan, what is untested.
+   Wait for the notification - do not poll, do not touch its files. A red check meanwhile is normal.
+4. **Head check (short):** run the check command; open 2-4 key screenshots; read code yourself only where it deletes or changes real files or data. If tests were never seen red, record that in the chunk's docs - never hide it.
+5. **Review -> fix:** reviewer brief = scope (`git diff <base>...<branch>`), the project's review rules from disk, the 3-5 riskiest things for this chunk. Hand the full report to a fresh fixer. Head runs the check and commits.
+6. **Close:** the project's closing checks (real build, audit...), merge with a message that says what was done, review results, what is untested, refused commands. Update the state file and the owner's end-checklist.
+7. **End of queue:** one report to the owner with the end-checklist and how to verify.
+
+## Always ask the owner first
+
+Deleting or changing real data, pushing, rewriting git history, anything that was refused permission (say what was refused - never work around it). An advance hand-over ("continue and I'll check at the end") covers the loop, not these.
+
+## When not to use
+
+Small tasks: briefing a cold agent costs more than doing it. Delegate only chunks big enough to brief in a few lines.
