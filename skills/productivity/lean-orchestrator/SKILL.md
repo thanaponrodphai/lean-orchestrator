@@ -45,6 +45,25 @@ Targets the retro checks against (rough, per chunk):
 
 Over budget twice in a row → the retro must change something for it.
 
+### Route by size - don't send an agent to change one line
+
+A cold agent costs 20-30k tokens before it changes anything (it reads the rules, finds the files, runs checks). So:
+
+| Fix | Who |
+|---|---|
+| Location known, ≤ ~10 lines (typo, one condition, a missing guard) | **Head does it itself**: open only those lines (`offset`/`limit`), edit, run the one relevant test file, commit. ~2-5k |
+| Several known spots, mechanical (rename, text, docs) | one **Haiku** agent with the exact list |
+| Needs understanding, new tests, or many files | **Sonnet** fixer with the findings pasted |
+| A whole feature | **Sonnet** worker |
+
+### Waste to cut, per role
+
+- **Head:** re-reading reports or screenshots already seen; more than 2-4 screenshots; full test output (filter to the summary line); hook output repeated every reply (use the `.worker-active` marker); long replies to the owner - a short table beats paragraphs.
+- **Worker:** reading the same old file more than once (take notes in the plan the first time); exploring the repo to find what the brief could have named; running the full e2e suite after every change - run the one spec file while iterating and the full suite once at the end; looking at every screenshot - desktop + phone of each new screen is enough.
+- **Fixer:** reading the whole rules file and repo again - the brief gives the exact findings and files; re-running the full suite for each finding - the touched test file, then the full check once.
+- **Reviewer:** reviewing everything - review the diff against 3-5 named risks; running suites to "see" - run only what confirms a suspected finding.
+- **Everyone:** reports ≤ 15 lines, no code pasted.
+
 ## State lives in files, not in the chat
 
 - A **state file** in the repo (e.g. `ROUNDS.md`, or whatever the project uses): queue, status per chunk, things the owner must check by hand at the end. Update it at every merge.
