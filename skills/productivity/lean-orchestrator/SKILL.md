@@ -7,6 +7,21 @@ description: Token-lean way to run long, multi-step project work - the main sess
 
 Long work in one chat gets expensive: the main context is resent on every reply and only grows. Keep the main session thin and let short-lived agents do the heavy reading and writing.
 
+## Skills this one hands work to
+
+This skill runs the process; other skills do the craft. Name them in the brief ("use the `test-driven-development` skill") so the subagent loads them itself. Use one only if it is installed - skip it silently otherwise.
+
+| Loop step | Skill(s) |
+|---|---|
+| Intent - unclear ask | `interview-me`, `idea-refine` |
+| Intent - rewriting something old | `legacy-rewrite` |
+| Spec | `spec-driven-development` |
+| Plan | `planning-and-task-breakdown`, `anthropic-skills:ponytail` (simplest thing that works) |
+| Code + test | `test-driven-development`, `incremental-implementation`, `source-driven-development` / context7 (current docs), `frontend-design` (new UI only, not a faithful port) |
+| Stuck / failing | `debugging-and-error-recovery`, `buddhist-method` |
+| Review | `round-review`, plus `security-and-hardening` when the chunk takes input or touches data |
+| Deploy | `shipping-and-launch` |
+
 ## Roles
 
 | Who | Model | Does | Never |
