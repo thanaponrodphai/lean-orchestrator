@@ -62,6 +62,7 @@ A new check must be seen failing once before it is trusted. Never claim more tha
 
 ## Loop
 
+0. **First time in a project:** no state file yet → copy `templates/STATE.md` (and `templates/REVIEW.md`, `templates/rules-snippet.md` if the project has no loop/review rules) from the skills repo, fill them with the owner, point the rules file at the state file. Find the skills repo with `git -C ~/.claude/skills/lean-orchestrator rev-parse --show-toplevel` (the skill is a link into it).
 1. **Status:** `git status`, current branch, read the state file. Resume a half-done chunk instead of starting a new one.
 2. **Open:** branch for the chunk; mark it in progress in the state file.
 3. **Brief the worker** (background). Keep it short; point to files instead of pasting them:
@@ -71,11 +72,13 @@ A new check must be seen failing once before it is trusted. Never claim more tha
    > Steps, one commit each: `<the project's own sequence, or: intent -> spec -> plan (see the development loop)>` -> tests, **run and seen failing** -> code -> `<check command>` -> `<browser/e2e command>` -> look at screenshots (desktop + phone) and fix -> commit. Check current library docs (context7) before using an API you are unsure of.
    > Never: `<project's forbidden paths and actions>`; push/merge/switch branch.
    > Report briefly, no code: commits, tests seen red, check results, what the screenshots show, differences from plan, what is untested.
-   Wait for the notification - do not poll, do not touch its files. A red check meanwhile is normal.
+   Wait for the notification - do not poll, do not touch its files. A red check meanwhile is normal: don't react to it, and if the project's stop-hook supports a `.worker-active` marker, create it before the worker starts and remove it when the report arrives.
 4. **Head check (short):** run the check command; open 2-4 key screenshots; read code yourself only where it deletes or changes real files or data. If tests were never seen red, record that in the chunk's docs - never hide it.
 5. **Review -> fix:** reviewer brief = scope (`git diff <base>...<branch>`), the project's review rules from disk, the 3-5 riskiest things for this chunk. Hand the full report to a fresh fixer. Head runs the check and commits.
 6. **Close:** the project's closing checks (real build, audit...), merge with a message that says what was done, review results, what is untested, refused commands. Update the state file and the owner's end-checklist.
-7. **End of queue:** one report to the owner with the end-checklist and how to verify.
+7. **Retro:** run the `loop-retro` skill - note the `<usage>` of each agent this chunk, pick the 1-3 biggest wastes or repeated problems, change a check/brief/skill, record it in the skills repo's `RETROS.md`, push. Keep it to a few minutes.
+8. **Fresh context:** every 2-3 chunks, or once the head has read a lot, tell the owner to `/clear` and say "continue".
+9. **End of queue:** one report to the owner with the end-checklist and how to verify.
 
 ## Always ask the owner first
 

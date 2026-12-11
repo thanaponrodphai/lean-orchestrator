@@ -1,10 +1,11 @@
 {
-  "name": "thana-skills",
-  "description": "Token-lean project loop (lean-orchestrator) and the skills it hands work to",
-  "version": "0.2.0",
+  "name": "jonro-skills",
+  "description": "Token-lean project loop (lean-orchestrator), loop retros, independent review and legacy rewrites",
+  "version": "0.3.0",
   "author": { "name": "thanaponrodphai" },
   "skills": [
     "./skills/productivity/lean-orchestrator",
+    "./skills/productivity/loop-retro",
     "./skills/engineering/round-review",
     "./skills/engineering/legacy-rewrite"
   ]
