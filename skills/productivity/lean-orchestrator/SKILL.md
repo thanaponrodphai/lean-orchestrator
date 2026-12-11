@@ -32,6 +32,19 @@ This skill runs the process; other skills do the craft. Name them in the brief (
 | **Fixer** | fresh Sonnet | fixes the review findings, a failing test first for each | touches git |
 | **Chores** | Haiku | find files, summarise old code into a checklist, tidy lists | decisions |
 
+## Token budget
+
+Targets the retro checks against (rough, per chunk):
+
+| Who | Budget | How |
+|---|---|---|
+| Head | **≤ 10k** of new context per chunk | read only reports; never open old code or big files; one brief, one check run, 2-4 screenshots |
+| Fixer | ≤ 30k | the brief carries the exact findings (`file:line`, input → wrong result); it opens only those files |
+| Worker | as small as the chunk allows | brief names the exact reference files and the finished chunk to copy; split chunks that need > ~150k |
+| Reviewer | ≤ 100k | diff + 3-5 named risks, not "review everything" |
+
+Over budget twice in a row → the retro must change something for it.
+
 ## State lives in files, not in the chat
 
 - A **state file** in the repo (e.g. `ROUNDS.md`, or whatever the project uses): queue, status per chunk, things the owner must check by hand at the end. Update it at every merge.
