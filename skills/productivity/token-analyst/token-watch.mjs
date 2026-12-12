@@ -3,7 +3,8 @@
 // The head starts this in the background next to each worker; the exit is the alarm
 // (the worker cannot see its own context size, so a limit written in the brief is not enforced).
 // Usage: node token-watch.mjs [project-dir] [--limit 150000] [--every 30]
-//   Exits 0 with "OVER <limit>: <agent> context <n>" when a subagent log modified in the last
+//   Exits 0 with "OVER <limit>: <agent> context <n>" when a subagent log written since the watch
+//   started (so finished agents never trigger it) and modified in the last
 //   10 minutes reports a context above the limit. Exits 2 when no log changes for 15 minutes.
 import fs from "node:fs";
 import os from "node:os";
@@ -46,7 +47,7 @@ function tick() {
       const file = path.join(sub, f);
       const m = fs.statSync(file).mtimeMs;
       newest = Math.max(newest, m);
-      if (Date.now() - m > 10 * 60 * 1000) continue;
+      if (m < started || Date.now() - m > 10 * 60 * 1000) continue; // only logs written since the watch began
       const ctx = lastContext(file);
       if (ctx > limit) {
         console.log(`OVER ${limit}: ${describe(file)} context ${ctx}`);
