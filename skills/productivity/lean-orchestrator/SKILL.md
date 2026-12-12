@@ -45,6 +45,10 @@ Targets the retro checks against (rough, per chunk):
 
 Over budget twice in a row → the retro must change something for it.
 
+**Split before briefing, not after.** Count the chunk's heavy parts: a new realtime/sync path, a new page of UI, writes to real files or data, multi-device or multi-context e2e, a port of > ~1,000 old lines. Two or more → brief them as separate chunks on the same branch (e.g. server + logic + unit tests first, then UI + e2e + screenshots), each worker reading the previous one's plan instead of re-exploring.
+
+**Fixer scope.** Only the review's findings for this chunk. A pre-existing issue in shared code (a core handler, a shared route) is its own small fix - head-sized if ≤ 10 lines - not item 5 of the fixer's list.
+
 ### Route by size - don't send an agent to change one line
 
 A cold agent costs 20-30k tokens before it changes anything (it reads the rules, finds the files, runs checks). So:

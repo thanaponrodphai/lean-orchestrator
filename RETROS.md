@@ -2,6 +2,14 @@
 
 What each loop taught, newest first. Each entry changed something in this repo or in the project's checks. Projects are described by kind only (this repo is public).
 
+## 2026-12-12 - two-device camera feature on an existing realtime room
+
+- Cost: worker 223k / 86 tool uses / 24 min (budget ~150k); reviewer (Opus) 91k (within 100k); fixer 115k+ across two sessions (budget 30k); head small (reports + 2 screenshots, no code read).
+- Waste: worker over budget for the second chunk in a row - one brief held realtime sync + camera UI + file save + two-context e2e, and the worker re-ran e2e many times  ->  Change: SKILL.md "Split before briefing": two or more heavy parts = separate chunks.
+- Waste: fixer got 5 findings including an unrelated pre-existing body-size cap in a shared handler; then the session ended mid-fix and the resumed fixer re-read everything  ->  Change: SKILL.md "Fixer scope": shared-code issues are their own small fix.
+- Waste: acceptance boxes in the spec left unticked and full verify not re-run after a test change; close-round caught it  ->  Kept the gate; the head now runs full verify itself before close-round.
+- Kept: reviewer focused on 5 named risks, no important findings, all minor ones fixed test-first; tests red first; reused the existing realtime room instead of a second mechanism.
+
 ## 2026-12-12 - read-only port of a large page (calendar, covers, custom books)
 
 - Cost: worker 339k tokens / 122 tool uses / 30 min (budget ~150k); head ~10k (2 screenshots, one check).
