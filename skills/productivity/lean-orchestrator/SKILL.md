@@ -131,6 +131,8 @@ A new check must be seen failing once before it is trusted. Never claim more tha
 
 Deleting or changing real data, pushing, rewriting git history, anything that was refused permission (say what was refused - never work around it). An advance hand-over ("continue and I'll check at the end") covers the loop, not these.
 
+**A worker may not decide to drop or weaken something the owner expects** - a lock/passcode, a feature, an entry point, a behaviour every similar page has. Writing it in the spec's "differs from before" table is not consent. When a worker hits a blocker that pushes it that way (e.g. "the setting lives in real data I can't touch"), it stops that part and reports; the head asks the owner with the options (e.g. "add the setting yourself, then I lock it"), and merges nothing that ships the weaker version meanwhile. Before every merge the head reads the spec's differs-from-before table and asks about any row that removes or weakens something.
+
 ## When not to use
 
 Small tasks: briefing a cold agent costs more than doing it. Delegate only chunks big enough to brief in a few lines.
