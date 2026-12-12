@@ -5,7 +5,8 @@
 // Usage: node token-watch.mjs [project-dir] [--limit 150000] [--every 30]
 //   Exits 0 with "OVER <limit>: <agent> context <n>" when a subagent log written since the watch
 //   started (so finished agents never trigger it) and modified in the last
-//   10 minutes reports a context above the limit. Exits 2 when no log changes for 15 minutes.
+//   10 minutes reports a context above the limit. Follows only the first worker that writes after
+//   it starts; exits 3 when that worker stops writing for 5 minutes, 2 when nothing runs for 15.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -21,6 +22,7 @@ const positional = args.filter((a, i) => !a.startsWith("--") && !args[i - 1]?.st
 const projectDir = path.resolve(positional[0] ?? process.cwd());
 const logRoot = path.join(os.homedir(), ".claude", "projects", projectDir.replace(/[^a-zA-Z0-9]/g, "-"));
 const started = Date.now();
+let target = null; // the first subagent log written after the watch began: this watch follows only that worker
 
 function lastContext(file) {
   const lines = fs.readFileSync(file, "utf8").trimEnd().split("\n");
@@ -48,12 +50,18 @@ function tick() {
       const m = fs.statSync(file).mtimeMs;
       newest = Math.max(newest, m);
       if (m < started || Date.now() - m > 10 * 60 * 1000) continue; // only logs written since the watch began
+      if (!target) target = file;
+      if (file !== target) continue;
       const ctx = lastContext(file);
       if (ctx > limit) {
         console.log(`OVER ${limit}: ${describe(file)} context ${ctx}`);
         process.exit(0);
       }
     }
+  }
+  if (target && Date.now() - fs.statSync(target).mtimeMs > 5 * 60 * 1000) {
+    console.log(`done: ${describe(target)} stopped writing (worker finished)`);
+    process.exit(3);
   }
   if (Date.now() - Math.max(newest, started) > 15 * 60 * 1000) {
     console.log("no subagent activity for 15 minutes");
