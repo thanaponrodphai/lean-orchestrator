@@ -14,6 +14,8 @@ The skills improve only if each loop feeds back into them. Keep the retro small:
 
 ## Measure (from what you already have - don't re-read files)
 
+Token numbers: run the `token-analyst` skill's `token-report.mjs` for this round (`--since` the round's start) and tag each agent's outcome as that skill says; append the row to the project's token ledger. The table below covers what the numbers don't show.
+
 | Signal | Where it comes from |
 |---|---|
 | Subagent cost | the `<usage>` block of each task notification: tokens, tool uses, duration |

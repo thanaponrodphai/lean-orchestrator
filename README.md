@@ -47,6 +47,7 @@ scripts/          link-skills.sh / link-skills.ps1
 ### productivity
 - **[lean-orchestrator](skills/productivity/lean-orchestrator/SKILL.md)** - the hub. Roles by model, state in a file, the development loop and inverted trust pyramid, which skill each step hands work to.
 - **[loop-retro](skills/productivity/loop-retro/SKILL.md)** - after each loop: where tokens and time went, the 1-3 biggest wastes, a concrete change to a check, brief or skill, recorded in RETROS.md.
+- **[token-analyst](skills/productivity/token-analyst/SKILL.md)** - real token numbers from Claude Code session logs (head + every subagent) via `token-report.mjs`, tied to outcomes (accepted / rework / rejected); per-project ledger plus general lessons fed back into the skills.
 
 ### engineering
 - **[round-review](skills/engineering/round-review/SKILL.md)** - independent read-only review of a finished chunk: three passes, severity, how each finding was confirmed.
