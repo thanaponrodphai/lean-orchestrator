@@ -13,6 +13,8 @@ Goal: **more accepted work per token**, not just fewer tokens. A cheap round the
 node <skills-repo>/skills/productivity/token-analyst/token-report.mjs <project-dir> [--since YYYY-MM-DD] [--session <id>] [--json]
 ```
 
+While a worker runs, `token-watch.mjs <project-dir> --limit 150000` (background) exits the moment a running subagent's context passes the limit - the alarm the head acts on. Re-reading a big context every turn is the main cost (turns x context), so stopping at the limit and handing over to a fresh worker is cheaper than letting it grow.
+
 It reads `~/.claude/projects/<project-slug>/*.jsonl` (head) and `<session>/subagents/*.jsonl` (each agent, named by its task description) and prints per row: model, turns, output, fresh input (uncached + cache writes), cache reads, peak context.
 
 How cost behaves (use this to reason, not prices - they change):
