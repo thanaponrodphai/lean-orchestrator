@@ -62,3 +62,18 @@ A lesson moves from project to skills when it would apply to a different project
 ## 5. Check the change worked
 
 Next round, compare the same numbers (tokens per accepted chunk, rework share, peaks). If a change did not move them in two rounds, revert or replace it - don't let rules pile up.
+
+## What Anthropic's own guidance says (applied here)
+
+Sources: Claude Code docs "Manage costs effectively" and "Best practices", Anthropic engineering "How we built our multi-agent research system" and "Effective context engineering for AI agents".
+
+| Guidance | How this loop applies it |
+|---|---|
+| Multi-agent work costs ~4-15x a single chat; for routine tasks one session is cheaper | Delegate only whole chunks; fixes of known spots stay with the head; skip reviewer+fixer chains for re-skins with no data path (head checks the data part itself) |
+| Vague, short briefs make subagents misread the task or redo work | Brief names files, the exact acceptance check (for design: screenshots of every state side by side with the mockup) and the report format |
+| Keep verbose output out of context; filter command output before the model reads it | Workers run test commands with a quiet reporter and only the summary line (`--reporter=line`, `| tail -5`); never paste full logs |
+| Subagents should store work outside and return light references | Work lives in git + the plan file; reports <= 10-15 lines |
+| Clear context between unrelated tasks; compact with a focus | Head tells the owner to `/clear` after each merge; state is in the state file |
+| Lower effort / cheaper model for simple work | Mechanical chunks (rename, docs, generated variants) -> Haiku or the head with a script; Sonnet for features; Opus only for review of real-data/realtime |
+| A fork reuses the parent's prompt cache | Only worth it when the head's context is small and the task needs it; a big head context makes a fork expensive - prefer a fresh, tightly briefed worker |
+| Context size grows the cost of every turn | `token-watch.mjs` alarm at the limit; split before briefing |

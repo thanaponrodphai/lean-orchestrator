@@ -69,6 +69,7 @@ A cold agent costs 20-30k tokens before it changes anything (it reads the rules,
 - **Fixer:** reading the whole rules file and repo again - the brief gives the exact findings and files; re-running the full suite for each finding - the touched test file, then the full check once.
 - **Reviewer:** reviewing everything - review the diff against 3-5 named risks; running suites to "see" - run only what confirms a suspected finding.
 - **Everyone:** reports ≤ 15 lines, no code pasted.
+- **Everyone:** run tests with a quiet reporter and read only the summary (`npx playwright test <spec> --reporter=line 2>&1 | tail -5`, `npm run check 2>&1 | tail -5`); full output only for a failing test, and then only that test's block.
 
 ## Design gate - no new UI without a mockup the owner picked
 

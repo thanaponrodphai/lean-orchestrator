@@ -33,3 +33,9 @@ What each loop taught, newest first. Each entry changed something in this repo o
 - Cost: photobooth worker ~220k tokens; passed check, verify, review and head screenshot glance - owner rejected UI, colours, frames and UX outright.
 - Waste: head briefed "build page X" with no design direction, no outside references, no mockup; the owner's standing words ("no AI slop", "not the old theme") never reached the worker; missing features (both cameras before start, frame previews, many frames, naming who joined, music page reached from the player menu) slipped because nothing checked the flow  ->  Change: "Design gate" in lean-orchestrator - head writes direction + owner's words, design worker researches real references and makes 2-3 mockups, owner picks, code copies the mockup, reviewer checks UX against it and its design suggestions are applied.
 - Kept: faithful ports skip the gate (they copy the old look).
+
+## Owner score 20/100 (rewrite project, music + photobooth redesign rounds)
+
+- Problems: workers past the context budget three times (limit was only text in the brief); design results matched the brief's list but not the mockup's layout; a popup in the old style passed because only the first screen was screenshotted; the head's own palette guesses were rejected twice before using online and owner-supplied references.
+- Changes: `token-watch.mjs` alarm (seen red, then fixed a false alarm on finished agents); head splits chunks; every interactive state screenshotted and compared with the mockup; appearance leftovers go to the owner; quiet test output; Anthropic cost guidance table in token-analyst.
+- Check next round: no worker over its limit; owner finds no mismatch the head did not report first.
