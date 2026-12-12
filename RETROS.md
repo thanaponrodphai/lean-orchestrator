@@ -27,3 +27,9 @@ What each loop taught, newest first. Each entry changed something in this repo o
 - Waste: a reviewer judged against a stale copy of the rules injected into its context  ->  Change: `round-review` reads rules from disk.
 - Waste: a rewrite silently dropped an old feature; stricter validation rejected data the old code had written  ->  Change: `legacy-rewrite` (checklist first, differs-from-before table, old rows must still validate).
 - Kept: independent review every round found real bugs each time (data loss paths, realtime divergence, security holes); tests red first; screenshots actually looked at.
+
+## 2026-12-12 - new pages shipped looking like generic AI output (photobooth, music page)
+
+- Cost: photobooth worker ~220k tokens; passed check, verify, review and head screenshot glance - owner rejected UI, colours, frames and UX outright.
+- Waste: head briefed "build page X" with no design direction, no outside references, no mockup; the owner's standing words ("no AI slop", "not the old theme") never reached the worker; missing features (both cameras before start, frame previews, many frames, naming who joined, music page reached from the player menu) slipped because nothing checked the flow  ->  Change: "Design gate" in lean-orchestrator - head writes direction + owner's words, design worker researches real references and makes 2-3 mockups, owner picks, code copies the mockup, reviewer checks UX against it and its design suggestions are applied.
+- Kept: faithful ports skip the gate (they copy the old look).

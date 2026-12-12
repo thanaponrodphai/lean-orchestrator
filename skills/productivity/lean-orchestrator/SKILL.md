@@ -16,6 +16,7 @@ This skill runs the process; other skills do the craft. Name them in the brief (
 | Intent - unclear ask | `interview-me`, `idea-refine` |
 | Intent - rewriting something old | `legacy-rewrite` |
 | Spec | `spec-driven-development` |
+| Design gate - new screen, new look, colours, frames | `ui-skills-root`, `frontend-ui-engineering`, `baseline-ui`, `fixing-accessibility` + web search for real references (see "Design gate") |
 | Plan | `planning-and-task-breakdown`, `anthropic-skills:ponytail` (simplest thing that works) |
 | Code + test | `test-driven-development`, `incremental-implementation`, `source-driven-development` / context7 (current docs), `frontend-design` (new UI only, not a faithful port) |
 | Stuck / failing | `debugging-and-error-recovery`, `buddhist-method` |
@@ -67,6 +68,15 @@ A cold agent costs 20-30k tokens before it changes anything (it reads the rules,
 - **Fixer:** reading the whole rules file and repo again - the brief gives the exact findings and files; re-running the full suite for each finding - the touched test file, then the full check once.
 - **Reviewer:** reviewing everything - review the diff against 3-5 named risks; running suites to "see" - run only what confirms a suspected finding.
 - **Everyone:** reports ≤ 15 lines, no code pasted.
+
+## Design gate - no new UI without a mockup the owner picked
+
+Passing tests, verify and review says nothing about whether a screen looks good or is pleasant to use. A new page, a redesign, a new theme/colours/frames, or any new visual element **must** go through this before code (a faithful port of an old screen copies the old look instead and skips it):
+
+1. **Head writes the design direction**, not just "make page X": who uses it and how (the flow step by step), mood and references, what must NOT happen (the owner's own words - e.g. "no AI slop", "don't reuse the site's default theme"), states to cover (empty, waiting for the other person, error, phone).
+2. **Design worker researches outside references** (web search: real products of that kind - e.g. real photobooth apps and photo-strip frames, music apps), lists 5-10 with what to take from each, then builds **2-3 clearly different mockups** as static HTML (desktop + phone, real-looking content, every state) using the design skills above. No generic gradient-pill-card look.
+3. **Publish the mockups as one private artifact page**; the owner picks/changes one. Quote their choice in the plan.
+4. The code worker's brief carries the chosen mockup file as the reference; the head compares the final screenshots side by side with the mockup. The reviewer also reviews UX/visual against the mockup, and **its design suggestions are applied** (or the reason for not applying is written in the plan).
 
 ## State lives in files, not in the chat
 
